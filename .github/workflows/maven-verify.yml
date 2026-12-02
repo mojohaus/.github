@@ -16,6 +16,15 @@ on:
         default: '[ "ubuntu-latest", "windows-latest", "macos-latest" ]'
         type: string
 
+      macos-pull-requests:
+        description: >-
+          Also build the macOS entries of os-matrix on pull requests and on branches other than the default
+          one. By default macOS builds only on pushes to the default branch, because the hosted macOS
+          runners are short of capacity; turn it on for a plugin with macOS-specific code or tests.
+        required: false
+        default: false
+        type: boolean
+
       jdk-matrix:
         description: JDKs to build with, as a JSON array.
         required: false
@@ -80,19 +89,23 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     outputs:
+      os: ${{ steps.matrix.outputs.os }}
       exclude: ${{ steps.matrix.outputs.exclude }}
       include: ${{ steps.matrix.outputs.include }}
     steps:
       # The Linux runners have no JDK 8 in the tool cache, and the Temurin 8 download fails now and
       # then (HTTP 403, checksum mismatch): build JDK 8 on Linux with Zulu. Windows keeps its cached Temurin 8.
+      # macOS builds only on pushes to the default branch unless the caller sets macos-pull-requests:
+      # the hosted macOS runners are short of capacity, and queued jobs are cancelled after 15 minutes or more.
       - id: matrix
         env:
+          MACOS: ${{ inputs.macos-pull-requests || (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch) }}
           OS_MATRIX: ${{ inputs.os-matrix }}
           JDK_MATRIX: ${{ inputs.jdk-matrix }}
           MATRIX_EXCLUDE: ${{ inputs.matrix-exclude }}
         run: |
           jq -cn --argjson oses "$OS_MATRIX" --argjson jdks "$JDK_MATRIX" --argjson dists '["temurin"]' \
-            --argjson exclude "$MATRIX_EXCLUDE" --argjson include '[]' '
+            --argjson exclude "$MATRIX_EXCLUDE" --argjson include '[]' --argjson macos "$MACOS" '
             ([$oses[] | select(startswith("ubuntu"))][0]) as $os
             | ([$jdks[] | select(tostring == "8")][0]) as $jdk
             | if $os == null or $jdk == null or ($dists | index("temurin")) == null
@@ -103,7 +116,7 @@ jobs:
               else {exclude: ($exclude + [{os: $os, jdk: $jdk, distribution: "temurin"}]),
                     include: ($include + [{os: $os, jdk: $jdk, distribution: "zulu"}])}
               end
-            | "exclude=\(.exclude | tojson)\ninclude=\(.include | tojson)"' -r | tee -a "$GITHUB_OUTPUT"
+            | "os=\([$oses[] | select($macos or (startswith("macos") | not))] | tojson)\nexclude=\(.exclude | tojson)\ninclude=\(.include | tojson)"' -r | tee -a "$GITHUB_OUTPUT"
 
   verify:
     name: Verify
@@ -125,7 +138,7 @@ jobs:
       maven4-enabled: ${{ inputs.maven4-enabled }}
       # only the default branch saves the Maven and JDK caches; other branches and pull requests restore them
       cache-save-default-branch-only: true
-      os-matrix: ${{ inputs.os-matrix }}
+      os-matrix: ${{ needs.matrix.outputs.os }}
       jdk-matrix: ${{ inputs.jdk-matrix }}
       matrix-exclude: ${{ needs.matrix.outputs.exclude }}
       matrix-include: ${{ needs.matrix.outputs.include }}

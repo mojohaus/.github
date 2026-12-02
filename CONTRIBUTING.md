@@ -22,7 +22,7 @@ Most repositories keep their integration tests, run by the maven-invoker-plugin,
 mvn -P run-its verify
 ```
 
-Building needs a current Maven 3.9.x or later; the enforcer plugin stops the build early if yours is too old. CI runs on Linux, Windows, and macOS with JDK 8, 21, and 25, on Maven 3.10 and Maven 4. If your change builds on your machine but you can't test the other platforms, open the pull request anyway and read the CI result.
+Building needs a current Maven 3.9.x or later; the enforcer plugin stops the build early if yours is too old. CI runs on Linux and Windows with JDK 8, 21, and 25, on Maven 3.10 and Maven 4; macOS builds only on the default branch. If your change builds on your machine but you can't test the other platforms, open the pull request anyway and read the CI result.
 
 Each repository's `AGENTS.md` file describes its modules, the commands its build needs, and its own conventions.
 
