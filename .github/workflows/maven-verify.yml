@@ -82,6 +82,15 @@ on:
         default: true
         type: boolean
 
+      jdk-ea:
+        description: >-
+          Early-access JDK for one extra Linux build, such as 28-ea; empty for none. A failure there is
+          reported but does not fail the workflow. Deliberately not the upstream default (none), so
+          every plugin is tested against the next JDK.
+        required: false
+        default: '28-ea'
+        type: string
+
 jobs:
   matrix:
     name: Matrix
@@ -137,6 +146,9 @@ jobs:
       jdk-toolchain: ''
       ff-jdk-toolchain: ''
       maven4-enabled: ${{ inputs.maven4-enabled }}
+      # Temurin, like the other builds; Oracle's early-access JDK installs under a path with a space
+      jdk-ea: ${{ inputs.jdk-ea }}
+      jdk-ea-distribution: 'temurin'
       # only the default branch saves the Maven and JDK caches; other branches and pull requests restore them
       cache-save-default-branch-only: true
       os-matrix: ${{ needs.matrix.outputs.os }}
