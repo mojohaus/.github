@@ -65,7 +65,7 @@ on:
       ff-site-goal:
         description: Goal of the site build in the fail-fast job.
         required: false
-        default: '-DskipTests -P reporting compile site site:stage'
+        default: '-DskipTests -P reporting compile javadoc:jar site site:stage'
         type: string
 
       timeout-minutes:
