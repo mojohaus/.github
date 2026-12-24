@@ -6,7 +6,7 @@ Thanks for contributing. A few things that make review quick:
   - the title becomes the release note line, so describe the change for a user
   - goals, parameters and their defaults are public API; if this changes them, say so below
 
-The repository's AGENTS.md lists the commands and what must pass.
+If the repository has an AGENTS.md, read it: it says what is easy to miss there.
 Full guide: https://github.com/mojohaus/.github/blob/master/CONTRIBUTING.md
 -->
 

@@ -24,7 +24,7 @@ mvn -P run-its verify
 
 Building needs a current Maven 3.9.x or later; the enforcer plugin stops the build early if yours is too old. CI runs on Linux and Windows with JDK 8, 21, and 25, on Maven 3.10 and Maven 4; macOS builds only on the default and maintenance branches. If your change builds on your machine but you can't test the other platforms, open the pull request anyway and read the CI result.
 
-Each repository's `AGENTS.md` file describes its modules, the commands its build needs, and its own conventions.
+If a repository has an `AGENTS.md` file, read it: it says what is easy to miss there.
 
 ## Java and Maven baseline
 
@@ -52,7 +52,7 @@ A pull request is easier to review when it does the following:
 
 - Covers one concern. Mechanical cleanups and behavior changes in the same diff are harder to review and slower to merge.
 - Explains why in the description. The what is visible in the diff.
-- Adds a test, usually an integration test under `src/it`. If the change is genuinely untestable, say so and say why.
+- Adds a test, usually an integration test under `src/it`. A bug fix carries a test that fails without the fix. If the change is genuinely untestable, say so and say why.
 - Keeps the plugin compatible. Goal names, parameters, their property names, and their defaults are public API; deprecate before removing, and say in the deprecation what to use instead.
 - Has a title that describes the change for a user. Release notes are built from pull request titles and labels.
 - References the issue it addresses, if there is one.
