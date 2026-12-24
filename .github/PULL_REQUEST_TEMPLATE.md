@@ -6,17 +6,30 @@ Thanks for contributing. A few things that make review quick:
   - the title becomes the release note line, so describe the change for a user
   - goals, parameters and their defaults are public API; if this changes them, say so below
 
+The repository's AGENTS.md lists the commands and what must pass.
 Full guide: https://github.com/mojohaus/.github/blob/master/CONTRIBUTING.md
 -->
-
-### What does this change?
-
-<!-- The diff shows what. Please explain why. -->
 
 ### Related issue
 
 <!-- e.g. Fixes #123, or "none" -->
 
-### Anything reviewers should look at closely?
+### Target branch and backport
 
-<!-- Changed parameters or defaults, behavior changes, anything you were unsure about. Delete if nothing. -->
+<!-- e.g. master; also needed on a maintenance branch? Say which, or "no". -->
+
+### What does this change?
+
+<!-- The diff shows what. Please explain why, in two or three sentences. -->
+
+### How was it verified?
+
+<!-- The commands you ran and their result, e.g. `mvn verify` passed. -->
+
+### What was not run or not covered?
+
+<!-- Checks you skipped and why, and behaviour the tests do not cover. Write "none" if nothing. -->
+
+### Compatibility impact
+
+<!-- Changed parameters or defaults, behavior changes, anything you were unsure about. Write "none" if nothing. -->
