@@ -11,18 +11,26 @@ body:
   - type: input
     id: version
     attributes:
-      label: Plugin version
-      description: Which version of the plugin are you using?
+      label: Plugin version or branch
+      description: Which version of the plugin, or which branch, shows the bug?
       placeholder: "e.g. versions-maven-plugin 2.23.0"
     validations:
       required: true
 
-  - type: input
+  - type: textarea
     id: environment
     attributes:
-      label: JDK and Maven version
-      description: Output of `mvn -v` is ideal.
-      placeholder: "e.g. Maven 3.9.16, Temurin 21.0.12, Linux"
+      label: Output of `mvn -v`
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproducer
+    attributes:
+      label: How can we reproduce it?
+      description: >
+        A minimal project, a failing integration test, or the relevant POM snippet, and the command you ran. Run it yourself before you post it.
     validations:
       required: true
 
@@ -41,12 +49,13 @@ body:
     validations:
       required: true
 
-  - type: textarea
-    id: reproducer
+  - type: dropdown
+    id: regression
     attributes:
-      label: How can we reproduce it?
-      description: >
-        A minimal project, a failing integration test, or the relevant POM snippet. This is
-        usually the difference between an issue that gets fixed and one that stalls.
+      label: Is this a regression?
+      options:
+        - "Yes: an earlier version worked (name it above)"
+        - "No"
+        - "I don't know"
     validations:
-      required: false
+      required: true
