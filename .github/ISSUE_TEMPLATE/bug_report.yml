@@ -30,7 +30,7 @@ body:
     attributes:
       label: How can we reproduce it?
       description: >
-        A minimal project, a failing integration test, or the relevant POM snippet, and the command you ran. Run it yourself before you post it.
+        Give the goal, lifecycle phase, minimal configuration and command you ran. Check the result before filing. Include the relevant output file or POM change.
     validations:
       required: true
 
