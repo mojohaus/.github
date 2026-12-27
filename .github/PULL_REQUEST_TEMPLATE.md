@@ -24,7 +24,7 @@ Full guide: https://github.com/mojohaus/.github/blob/master/CONTRIBUTING.md
 
 ### How was it verified?
 
-<!-- The commands you ran and their result, e.g. `mvn verify` passed. -->
+<!-- Give the command and result. For a fix, name the regression test and what it did before and after the change. -->
 
 ### What was not run or not covered?
 
