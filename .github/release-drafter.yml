@@ -76,6 +76,11 @@ group-changes:
 # pr-template and falls back to its default change-template, so this file works with both.
 pr-template: '- $CHANGE_TITLE ($PR_NUMBERS) @$CHANGE_AUTHOR'
 
+# Replace only the text between the release-drafter:start and release-drafter:end comments of a draft,
+# so a summary written above them survives the next run. Needs Release Drafter 8.1; older versions
+# ignore it and overwrite the whole draft.
+preserve-manual-content: true
+
 # $CONTRIBUTORS lists the pull request authors and the authors and co-authors of their commits. A
 # contributor whose pull request a maintainer carried is credited only if their commits reach the
 # branch: merge such a pull request with "Rebase and merge", or keep the Co-authored-by trailers when
@@ -85,7 +90,7 @@ exclude-contributors: [dependabot, claude]
 no-contributors-template: everyone who reported issues
 # $RESOLVED_TAG is the tag-template a repo sets, so the link includes its prefix.
 template: |
-  <!-- Optional: add a release summary here -->
+  <!-- Write the release summary above this block; the text inside it is replaced on every run. -->
   $CHANGES
 
   Thanks to $CONTRIBUTORS.
