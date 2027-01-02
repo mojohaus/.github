@@ -18,9 +18,9 @@ on:
 
       macos-pull-requests:
         description: >-
-          Also build the macOS entries of os-matrix on pull requests and on topic branches. By default macOS
-          builds only on pushes to the default branch and to maintenance branches (*.x), because the hosted
-          macOS runners are short of capacity; turn it on for a plugin with macOS-specific code or tests.
+          Also build the macOS entries of os-matrix on every push and pull request. By default macOS builds
+          only when the workflow is started by hand (workflow_dispatch), for example before a release, because
+          the hosted macOS runners are short of capacity; turn it on for a plugin with macOS-specific code or tests.
         required: false
         default: false
         type: boolean
@@ -104,12 +104,12 @@ jobs:
     steps:
       # The Linux runners have no JDK 8 in the tool cache, and the Temurin 8 download fails now and
       # then (HTTP 403, checksum mismatch): build JDK 8 on Linux with Zulu. Windows keeps its cached Temurin 8.
-      # macOS builds only on pushes to the default branch and to maintenance branches (*.x) unless the caller
-      # sets macos-pull-requests: the hosted macOS runners are short of capacity, and queued jobs are
-      # cancelled after 15 minutes or more.
+      # macOS builds only when the workflow is started by hand (workflow_dispatch) unless the caller sets
+      # macos-pull-requests: the hosted macOS runners are short of capacity, and a job that gets no runner
+      # is cancelled after 15 minutes or more, which turns the branch red and skips the jobs that need it.
       - id: matrix
         env:
-          MACOS: ${{ inputs.macos-pull-requests || (github.event_name == 'push' && (github.ref_name == github.event.repository.default_branch || endsWith(github.ref_name, '.x'))) }}
+          MACOS: ${{ inputs.macos-pull-requests || github.event_name == 'workflow_dispatch' }}
           OS_MATRIX: ${{ inputs.os-matrix }}
           JDK_MATRIX: ${{ inputs.jdk-matrix }}
           MATRIX_EXCLUDE: ${{ inputs.matrix-exclude }}
